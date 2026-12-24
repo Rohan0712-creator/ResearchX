@@ -25,3 +25,6 @@ htmlcov/
 
 # IDE
 .vscode/
+
+# Local vector database
+data/vector_db/
