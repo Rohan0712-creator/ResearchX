@@ -1,3 +1,4 @@
+
 import numpy as np
 import pytest
 
@@ -20,8 +21,12 @@ class FakeEmbeddingModel:
             dtype=np.float32,
         )
 
-    def get_sentence_embedding_dimension(self):
+    def get_embedding_dimension(self):
         return 384
+
+class FakeEmbeddingModelWrongDimension(FakeEmbeddingModel):
+    def get_embedding_dimension(self):
+        return 768
 
 def make_chunk(chunk_id, text):
     return TextChunk(
@@ -64,6 +69,7 @@ def test_embedding_handles_empty_input():
 
 def test_embedding_preserves_chunk_identity():
     service = make_service()
+
     chunk = make_chunk(
         "chunk-001",
         "The proposed model uses convolutional neural networks.",
@@ -86,7 +92,3 @@ def test_embedding_rejects_wrong_vector_dimension():
 
     with pytest.raises(ValueError, match="dimension mismatch"):
         service.embed_texts(["Research paper content."])
-
-class FakeEmbeddingModelWrongDimension(FakeEmbeddingModel):
-    def get_sentence_embedding_dimension(self):
-        return 768

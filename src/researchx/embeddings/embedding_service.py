@@ -1,3 +1,4 @@
+
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Protocol
@@ -9,6 +10,8 @@ from researchx.embeddings.config import EmbeddingConfig
 
 
 class EmbeddingModel(Protocol):
+    """Interface expected from an embedding model."""
+
     def encode(
         self,
         sentences: list[str],
@@ -19,15 +22,19 @@ class EmbeddingModel(Protocol):
     ) -> np.ndarray:
         ...
 
-    def get_sentence_embedding_dimension(self) -> int:
+    def get_embedding_dimension(self) -> int:
         ...
+
 
 @dataclass(frozen=True)
 class EmbeddingVector:
+    """Embedding and identity metadata for a research chunk."""
+
     chunk_id: str
     model_name: str
     dimension: int
     vector: tuple[float, ...]
+
 
 class EmbeddingService:
     """Generate validated embeddings for research text."""
@@ -41,12 +48,15 @@ class EmbeddingService:
         self._model = model
 
     def _load_model(self) -> EmbeddingModel:
+        """Load the configured Sentence Transformer model."""
+
         if self._model is None:
             from sentence_transformers import SentenceTransformer
 
-            model_args = {"device": self.config.device}
-            if self.config.device is None:
-                model_args = {}
+            model_args = {}
+
+            if self.config.device is not None:
+                model_args["device"] = self.config.device
 
             self._model = SentenceTransformer(
                 self.config.model_name,
@@ -54,7 +64,7 @@ class EmbeddingService:
             )
 
         actual_dimension = (
-            self._model.get_sentence_embedding_dimension()
+            self._model.get_embedding_dimension()
         )
 
         if actual_dimension != self.config.expected_dimension:
@@ -70,6 +80,8 @@ class EmbeddingService:
         self,
         texts: Sequence[str],
     ) -> list[list[float]]:
+        """Convert text inputs into validated embedding vectors."""
+
         if not texts:
             return []
 
@@ -93,7 +105,10 @@ class EmbeddingService:
             normalize_embeddings=self.config.normalize_embeddings,
         )
 
-        vectors = np.asarray(raw_vectors, dtype=np.float32)
+        vectors = np.asarray(
+            raw_vectors,
+            dtype=np.float32,
+        )
 
         expected_shape = (
             len(normalized_texts),
@@ -117,6 +132,8 @@ class EmbeddingService:
         self,
         chunks: Sequence[TextChunk],
     ) -> list[EmbeddingVector]:
+        """Generate embeddings while preserving chunk identity."""
+
         if not chunks:
             return []
 
