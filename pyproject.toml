@@ -13,14 +13,16 @@ dependencies = [
     "uvicorn[standard]",
     "pydantic-settings",
     "pymupdf",
-    "tiktoken"
+    "tiktoken",
+    "numpy>=1.26",
+    "sentence-transformers>=3.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest",
     "httpx",
-    "ruff"
+    "ruff",
 ]
 
 [tool.setuptools.packages.find]
