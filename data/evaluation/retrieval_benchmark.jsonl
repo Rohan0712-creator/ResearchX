@@ -1,0 +1,21 @@
+{"query": "What architecture do the authors propose?", "relevant_chunk_ids": ["5c43b98aa2ae8f58c840a1f2487e0522e4cc5d0f3a890b9a6ddea4e488c22d66", "ab13420348d56583b424b0c4577ea4f433318a8a345d7dc3f306c1e36b691ed7"]}
+{"query": "What types of neural network architectures did the dominant sequence transduction models use before the Transformer?", "relevant_chunk_ids": ["5c43b98aa2ae8f58c840a1f2487e0522e4cc5d0f3a890b9a6ddea4e488c22d66"]}
+{"query": "Why does recurrent computation limit parallelization during training?", "relevant_chunk_ids": ["608dc8b60a30b5d38b9cda9732c637f4d65a2fb2fccee84e25ed13032d53bcf9"]}
+{"query": "How does the Transformer reduce the number of operations needed to connect distant positions?", "relevant_chunk_ids": ["15694320465f41f73ce4c2ce9cdc34293cb1a75d72c5e02ba82f6cdf5eb2eb40", "e918c3ec6533facec0cf38f0290c3595b4b871509c63804b42bce0dc9d53bafd"]}
+{"query": "How is self-attention defined in the paper?", "relevant_chunk_ids": ["15694320465f41f73ce4c2ce9cdc34293cb1a75d72c5e02ba82f6cdf5eb2eb40"]}
+{"query": "What are the query, key and value vectors used for in an attention function?", "relevant_chunk_ids": ["378e597007bbbb298f797172c209afff250f38706fb5df23058c3c4c0e1e8b77"]}
+{"query": "What is the formula for scaled dot-product attention?", "relevant_chunk_ids": ["378e597007bbbb298f797172c209afff250f38706fb5df23058c3c4c0e1e8b77"]}
+{"query": "Why do the authors scale dot products by the square root of the key dimension?", "relevant_chunk_ids": ["aac6e9224eac779708f2419f6cb90ffafecd65c2ef0569c0db845ee4b34ead03"]}
+{"query": "How many attention heads does the base Transformer use?", "relevant_chunk_ids": ["0af82a7d7241d50546b4c184756b29552128b9de66655bc2483cbd9275cf19cd"]}
+{"query": "What is the purpose of multi-head attention?", "relevant_chunk_ids": ["aac6e9224eac779708f2419f6cb90ffafecd65c2ef0569c0db845ee4b34ead03"]}
+{"query": "How many encoder layers are used in the Transformer?", "relevant_chunk_ids": ["af69c2e6ef78b969d30e4206ce16ab66dd9755bbeab0d64128385e2bd7e866aa"]}
+{"query": "How many decoder layers are used in the Transformer?", "relevant_chunk_ids": ["08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e"]}
+{"query": "What is the model dimension d_model in the base Transformer?", "relevant_chunk_ids": ["08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e"]}
+{"query": "What mechanism prevents decoder positions from attending to subsequent positions?", "relevant_chunk_ids": ["08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e"]}
+{"query": "What positional representation did the authors use and why?", "relevant_chunk_ids": ["9c5bb476c5c1bc9b69dba57942691e06ac9b682f457be35a6bf73be945a05052"]}
+{"query": "How many sentence pairs were in the WMT 2014 English-German training dataset?", "relevant_chunk_ids": ["f940ec404d25a6dd9486553619f41fe9b9809d594b3014a88526be4c04e2d2a0"]}
+{"query": "What hardware was used to train the Transformer models?", "relevant_chunk_ids": ["45578021c4dbc88acf9b3e12956fa03039320a933040e327ebbfeabec303588e"]}
+{"query": "Which optimizer and hyperparameters were used for training?", "relevant_chunk_ids": ["45578021c4dbc88acf9b3e12956fa03039320a933040e327ebbfeabec303588e"]}
+{"query": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-German?", "relevant_chunk_ids": ["3527f890248a836af0f7c696804f64a7a41a307079ea4512f07fdc8ffa15af58"]}
+{"query": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-French?", "relevant_chunk_ids": ["3527f890248a836af0f7c696804f64a7a41a307079ea4512f07fdc8ffa15af58"]}
+{"query": "What future research directions do the authors identify?", "relevant_chunk_ids": ["e973efa80b53d592e39165dca9bf414b2a710289ae359077b7e012ef60fe529d"]}

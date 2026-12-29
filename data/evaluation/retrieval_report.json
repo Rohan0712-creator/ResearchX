@@ -1,0 +1,304 @@
+{
+    "k": 5,
+    "total_queries": 21,
+    "mean_precision": 0.17142857142857149,
+    "mean_recall": 0.8095238095238095,
+    "mrr": 0.6007936507936508,
+    "mean_ndcg": 0.6490046016706051,
+    "results": [
+        {
+            "query": "What architecture do the authors propose?",
+            "retrieved_chunk_ids": [
+                "bf5c61202a9125bb8077aa890e85856cd251a43df15b7937dfe268c5712e1c15",
+                "af69c2e6ef78b969d30e4206ce16ab66dd9755bbeab0d64128385e2bd7e866aa",
+                "ab13420348d56583b424b0c4577ea4f433318a8a345d7dc3f306c1e36b691ed7",
+                "08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e",
+                "0f3ea69d9c70e8af81499fc6f72910174ae98533c91c255ecf4ef26e315b9410"
+            ],
+            "precision": 0.2,
+            "recall": 0.5,
+            "reciprocal_rank": 0.3333333333333333,
+            "ndcg": 0.3065735963827292
+        },
+        {
+            "query": "What types of neural network architectures did the dominant sequence transduction models use before the Transformer?",
+            "retrieved_chunk_ids": [
+                "af69c2e6ef78b969d30e4206ce16ab66dd9755bbeab0d64128385e2bd7e866aa",
+                "ab13420348d56583b424b0c4577ea4f433318a8a345d7dc3f306c1e36b691ed7",
+                "608dc8b60a30b5d38b9cda9732c637f4d65a2fb2fccee84e25ed13032d53bcf9",
+                "08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e",
+                "e973efa80b53d592e39165dca9bf414b2a710289ae359077b7e012ef60fe529d"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0,
+            "ndcg": 0.0
+        },
+        {
+            "query": "Why does recurrent computation limit parallelization during training?",
+            "retrieved_chunk_ids": [
+                "608dc8b60a30b5d38b9cda9732c637f4d65a2fb2fccee84e25ed13032d53bcf9",
+                "9c5bb476c5c1bc9b69dba57942691e06ac9b682f457be35a6bf73be945a05052",
+                "15694320465f41f73ce4c2ce9cdc34293cb1a75d72c5e02ba82f6cdf5eb2eb40",
+                "e918c3ec6533facec0cf38f0290c3595b4b871509c63804b42bce0dc9d53bafd",
+                "45578021c4dbc88acf9b3e12956fa03039320a933040e327ebbfeabec303588e"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "How does the Transformer reduce the number of operations needed to connect distant positions?",
+            "retrieved_chunk_ids": [
+                "08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e",
+                "0af82a7d7241d50546b4c184756b29552128b9de66655bc2483cbd9275cf19cd",
+                "49c641dfb26d1efb267ff945308c57635de7e02f3f0a85635fb047c4f9aba04a",
+                "5fd514312a93ba3d59b66be11c643c14a6189ad98e48091f6f7c36405d0a6406",
+                "15694320465f41f73ce4c2ce9cdc34293cb1a75d72c5e02ba82f6cdf5eb2eb40"
+            ],
+            "precision": 0.2,
+            "recall": 0.5,
+            "reciprocal_rank": 0.2,
+            "ndcg": 0.23719771276929622
+        },
+        {
+            "query": "How is self-attention defined in the paper?",
+            "retrieved_chunk_ids": [
+                "9c5bb476c5c1bc9b69dba57942691e06ac9b682f457be35a6bf73be945a05052",
+                "f940ec404d25a6dd9486553619f41fe9b9809d594b3014a88526be4c04e2d2a0",
+                "15694320465f41f73ce4c2ce9cdc34293cb1a75d72c5e02ba82f6cdf5eb2eb40",
+                "e8c6324c80361863f0f534ff8140ea2212913411c22cd488170a81e9a92641df",
+                "af69c2e6ef78b969d30e4206ce16ab66dd9755bbeab0d64128385e2bd7e866aa"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.3333333333333333,
+            "ndcg": 0.5
+        },
+        {
+            "query": "What are the query, key and value vectors used for in an attention function?",
+            "retrieved_chunk_ids": [
+                "378e597007bbbb298f797172c209afff250f38706fb5df23058c3c4c0e1e8b77",
+                "aac6e9224eac779708f2419f6cb90ffafecd65c2ef0569c0db845ee4b34ead03",
+                "9c5bb476c5c1bc9b69dba57942691e06ac9b682f457be35a6bf73be945a05052",
+                "d322509909b7df2eed956939b9b4244c0cd0dbccc6b696f19ae1e9c8df04ac38",
+                "15694320465f41f73ce4c2ce9cdc34293cb1a75d72c5e02ba82f6cdf5eb2eb40"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "What is the formula for scaled dot-product attention?",
+            "retrieved_chunk_ids": [
+                "378e597007bbbb298f797172c209afff250f38706fb5df23058c3c4c0e1e8b77",
+                "aac6e9224eac779708f2419f6cb90ffafecd65c2ef0569c0db845ee4b34ead03",
+                "0af82a7d7241d50546b4c184756b29552128b9de66655bc2483cbd9275cf19cd",
+                "d1e4c2eb93c7db6601adacc55920ef629a72f8f0ae8340b051e2aa13293fa6d2",
+                "0fadb47b89c8386d5eb9e8d5c370251e15b6f6c9d0362518f5bb5c25a4e293ee"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "Why do the authors scale dot products by the square root of the key dimension?",
+            "retrieved_chunk_ids": [
+                "aac6e9224eac779708f2419f6cb90ffafecd65c2ef0569c0db845ee4b34ead03",
+                "d1e4c2eb93c7db6601adacc55920ef629a72f8f0ae8340b051e2aa13293fa6d2",
+                "378e597007bbbb298f797172c209afff250f38706fb5df23058c3c4c0e1e8b77",
+                "0fadb47b89c8386d5eb9e8d5c370251e15b6f6c9d0362518f5bb5c25a4e293ee",
+                "9c5bb476c5c1bc9b69dba57942691e06ac9b682f457be35a6bf73be945a05052"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "How many attention heads does the base Transformer use?",
+            "retrieved_chunk_ids": [
+                "0af82a7d7241d50546b4c184756b29552128b9de66655bc2483cbd9275cf19cd",
+                "08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e",
+                "5fd514312a93ba3d59b66be11c643c14a6189ad98e48091f6f7c36405d0a6406",
+                "bf5c61202a9125bb8077aa890e85856cd251a43df15b7937dfe268c5712e1c15",
+                "49c641dfb26d1efb267ff945308c57635de7e02f3f0a85635fb047c4f9aba04a"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "What is the purpose of multi-head attention?",
+            "retrieved_chunk_ids": [
+                "0af82a7d7241d50546b4c184756b29552128b9de66655bc2483cbd9275cf19cd",
+                "15694320465f41f73ce4c2ce9cdc34293cb1a75d72c5e02ba82f6cdf5eb2eb40",
+                "378e597007bbbb298f797172c209afff250f38706fb5df23058c3c4c0e1e8b77",
+                "aac6e9224eac779708f2419f6cb90ffafecd65c2ef0569c0db845ee4b34ead03",
+                "9c5bb476c5c1bc9b69dba57942691e06ac9b682f457be35a6bf73be945a05052"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.25,
+            "ndcg": 0.43067655807339306
+        },
+        {
+            "query": "How many encoder layers are used in the Transformer?",
+            "retrieved_chunk_ids": [
+                "08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e",
+                "af69c2e6ef78b969d30e4206ce16ab66dd9755bbeab0d64128385e2bd7e866aa",
+                "142b6a285e27a564d86064f01b10700a81a22c5660e390f20ba0e920027afdf1",
+                "f34d2e6fcf9f1244aa2293c30b0c09d211b90ca783134032c0c16426fefc3a88",
+                "0af82a7d7241d50546b4c184756b29552128b9de66655bc2483cbd9275cf19cd"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg": 0.6309297535714575
+        },
+        {
+            "query": "How many decoder layers are used in the Transformer?",
+            "retrieved_chunk_ids": [
+                "08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e",
+                "af69c2e6ef78b969d30e4206ce16ab66dd9755bbeab0d64128385e2bd7e866aa",
+                "f34d2e6fcf9f1244aa2293c30b0c09d211b90ca783134032c0c16426fefc3a88",
+                "0af82a7d7241d50546b4c184756b29552128b9de66655bc2483cbd9275cf19cd",
+                "142b6a285e27a564d86064f01b10700a81a22c5660e390f20ba0e920027afdf1"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "What is the model dimension d_model in the base Transformer?",
+            "retrieved_chunk_ids": [
+                "5fd514312a93ba3d59b66be11c643c14a6189ad98e48091f6f7c36405d0a6406",
+                "08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e",
+                "00d418bf7d8678be3f9f04c9266e12f1c4add57160ef861bd3bcf11bbb1c9ca4",
+                "bf5c61202a9125bb8077aa890e85856cd251a43df15b7937dfe268c5712e1c15",
+                "0fd3b20b45c1c08c14a36f26d422ebbd9170a1c8b796f90cd8b8c1f9f4d40eb9"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg": 0.6309297535714575
+        },
+        {
+            "query": "What mechanism prevents decoder positions from attending to subsequent positions?",
+            "retrieved_chunk_ids": [
+                "08e07767f235144d034333c589bc36956012086ce09de6b619ba8ca662730b0e",
+                "d322509909b7df2eed956939b9b4244c0cd0dbccc6b696f19ae1e9c8df04ac38",
+                "af69c2e6ef78b969d30e4206ce16ab66dd9755bbeab0d64128385e2bd7e866aa",
+                "9c5bb476c5c1bc9b69dba57942691e06ac9b682f457be35a6bf73be945a05052",
+                "142b6a285e27a564d86064f01b10700a81a22c5660e390f20ba0e920027afdf1"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "What positional representation did the authors use and why?",
+            "retrieved_chunk_ids": [
+                "d1e4c2eb93c7db6601adacc55920ef629a72f8f0ae8340b051e2aa13293fa6d2",
+                "9c5bb476c5c1bc9b69dba57942691e06ac9b682f457be35a6bf73be945a05052",
+                "0fadb47b89c8386d5eb9e8d5c370251e15b6f6c9d0362518f5bb5c25a4e293ee",
+                "bf5c61202a9125bb8077aa890e85856cd251a43df15b7937dfe268c5712e1c15",
+                "0fd3b20b45c1c08c14a36f26d422ebbd9170a1c8b796f90cd8b8c1f9f4d40eb9"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg": 0.6309297535714575
+        },
+        {
+            "query": "How many sentence pairs were in the WMT 2014 English-German training dataset?",
+            "retrieved_chunk_ids": [
+                "f940ec404d25a6dd9486553619f41fe9b9809d594b3014a88526be4c04e2d2a0",
+                "5c43b98aa2ae8f58c840a1f2487e0522e4cc5d0f3a890b9a6ddea4e488c22d66",
+                "3527f890248a836af0f7c696804f64a7a41a307079ea4512f07fdc8ffa15af58",
+                "dc85bfb6f95596cc4070aaf40811170dfff11db004020bf412e7c84ad4183920",
+                "f34d2e6fcf9f1244aa2293c30b0c09d211b90ca783134032c0c16426fefc3a88"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "What hardware was used to train the Transformer models?",
+            "retrieved_chunk_ids": [
+                "5fd514312a93ba3d59b66be11c643c14a6189ad98e48091f6f7c36405d0a6406",
+                "0f3ea69d9c70e8af81499fc6f72910174ae98533c91c255ecf4ef26e315b9410",
+                "49c641dfb26d1efb267ff945308c57635de7e02f3f0a85635fb047c4f9aba04a",
+                "af69c2e6ef78b969d30e4206ce16ab66dd9755bbeab0d64128385e2bd7e866aa",
+                "bf5c61202a9125bb8077aa890e85856cd251a43df15b7937dfe268c5712e1c15"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0,
+            "ndcg": 0.0
+        },
+        {
+            "query": "Which optimizer and hyperparameters were used for training?",
+            "retrieved_chunk_ids": [
+                "45578021c4dbc88acf9b3e12956fa03039320a933040e327ebbfeabec303588e",
+                "49c641dfb26d1efb267ff945308c57635de7e02f3f0a85635fb047c4f9aba04a",
+                "0f3ea69d9c70e8af81499fc6f72910174ae98533c91c255ecf4ef26e315b9410",
+                "378e597007bbbb298f797172c209afff250f38706fb5df23058c3c4c0e1e8b77",
+                "aac6e9224eac779708f2419f6cb90ffafecd65c2ef0569c0db845ee4b34ead03"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 1.0,
+            "ndcg": 1.0
+        },
+        {
+            "query": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-German?",
+            "retrieved_chunk_ids": [
+                "0f3ea69d9c70e8af81499fc6f72910174ae98533c91c255ecf4ef26e315b9410",
+                "3527f890248a836af0f7c696804f64a7a41a307079ea4512f07fdc8ffa15af58",
+                "5fd514312a93ba3d59b66be11c643c14a6189ad98e48091f6f7c36405d0a6406",
+                "bf5c61202a9125bb8077aa890e85856cd251a43df15b7937dfe268c5712e1c15",
+                "f34d2e6fcf9f1244aa2293c30b0c09d211b90ca783134032c0c16426fefc3a88"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg": 0.6309297535714575
+        },
+        {
+            "query": "What BLEU score did the big Transformer achieve on WMT 2014 English-to-French?",
+            "retrieved_chunk_ids": [
+                "0f3ea69d9c70e8af81499fc6f72910174ae98533c91c255ecf4ef26e315b9410",
+                "3527f890248a836af0f7c696804f64a7a41a307079ea4512f07fdc8ffa15af58",
+                "5fd514312a93ba3d59b66be11c643c14a6189ad98e48091f6f7c36405d0a6406",
+                "f34d2e6fcf9f1244aa2293c30b0c09d211b90ca783134032c0c16426fefc3a88",
+                "bf5c61202a9125bb8077aa890e85856cd251a43df15b7937dfe268c5712e1c15"
+            ],
+            "precision": 0.2,
+            "recall": 1.0,
+            "reciprocal_rank": 0.5,
+            "ndcg": 0.6309297535714575
+        },
+        {
+            "query": "What future research directions do the authors identify?",
+            "retrieved_chunk_ids": [
+                "7f9c20451bdffc2d8d4bc9de74f51953e25bb6075ceb8b0818b7458466c06334",
+                "e8c6324c80361863f0f534ff8140ea2212913411c22cd488170a81e9a92641df",
+                "df68d4259a80ea354b77f951418be7c3b718d1f2bbb00c4ae68604aea7fe1fd1",
+                "bf5c61202a9125bb8077aa890e85856cd251a43df15b7937dfe268c5712e1c15",
+                "395d5e0a1b860df00afc0d8cf52d20409ae3e707592061bf6fd9a312ad62989d"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "reciprocal_rank": 0.0,
+            "ndcg": 0.0
+        }
+    ]
+}
