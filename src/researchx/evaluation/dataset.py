@@ -32,7 +32,7 @@ def load_evaluation_dataset(
                 ) from exc
 
             if not isinstance(record, dict):
-                raise ValueError(
+                raise TypeError(
                     f"Line {line_number} must contain a JSON object."
                 )
 
@@ -40,12 +40,12 @@ def load_evaluation_dataset(
             relevant_ids = record.get("relevant_chunk_ids")
 
             if not isinstance(query, str):
-                raise ValueError(
+                raise TypeError(
                     f"Query on line {line_number} must be a string."
                 )
 
             if not isinstance(relevant_ids, list):
-                raise ValueError(
+                raise TypeError(
                     f"Relevant chunk IDs on line {line_number} "
                     "must be a list."
                 )

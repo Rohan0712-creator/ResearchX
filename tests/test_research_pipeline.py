@@ -9,6 +9,7 @@ from researchx.ingestion.document import (
     DocumentSection,
     ResearchDocument,
 )
+from researchx.llm.rag_generator import RAGAnswer
 from researchx.pipeline.research_pipeline import ResearchPipeline
 from researchx.vector_store.config import VectorStoreConfig
 from researchx.vector_store.store import VectorStore
@@ -45,6 +46,7 @@ class FakePDFLoader:
             ],
         )
 
+
 class FakeEmbeddingModel:
     def encode(
         self,
@@ -61,6 +63,29 @@ class FakeEmbeddingModel:
 
     def get_embedding_dimension(self):
         return 384
+
+
+class FakeRAGGenerator:
+    def __init__(self):
+        self.called = False
+        self.received_results = []
+
+    def generate(self, question, results):
+        self.called = True
+        self.received_results = results
+
+        return RAGAnswer(
+            question=question,
+            answer=(
+                "The researchers used convolutional "
+                "neural networks [S1]."
+            ),
+            sources=(),
+            provider="gemini",
+            model="test-model",
+            abstained=False,
+        )
+
 
 def make_pipeline(tmp_path):
     embedding_service = EmbeddingService(
@@ -81,6 +106,7 @@ def make_pipeline(tmp_path):
         vector_store=vector_store,
     )
 
+
 def test_pipeline_ingests_research_document(tmp_path):
     pipeline = make_pipeline(tmp_path)
 
@@ -91,6 +117,7 @@ def test_pipeline_ingests_research_document(tmp_path):
     assert result.section_count == 1
     assert result.chunk_count > 0
     assert result.embedding_count == result.chunk_count
+
 
 def test_pipeline_search_returns_research_evidence(tmp_path):
     pipeline = make_pipeline(tmp_path)
@@ -108,8 +135,46 @@ def test_pipeline_search_returns_research_evidence(tmp_path):
     assert results[0].start_page == 2
     assert "convolutional neural networks" in results[0].text
 
+
 def test_pipeline_rejects_empty_search_query(tmp_path):
     pipeline = make_pipeline(tmp_path)
 
-    with pytest.raises(ValueError, match="query"):
+    with pytest.raises(ValueError, match="Search query"):
         pipeline.search("   ")
+
+
+def test_pipeline_generates_rag_answer(tmp_path):
+    pipeline = make_pipeline(tmp_path)
+    fake_generator = FakeRAGGenerator()
+    pipeline.rag_generator = fake_generator
+
+    pipeline.ingest_pdf("plant_research.pdf")
+
+    result = pipeline.answer(
+        "Which deep learning model was used?",
+        top_k=3,
+    )
+
+    assert fake_generator.called is True
+    assert len(fake_generator.received_results) > 0
+    assert result.provider == "gemini"
+    assert result.answer.endswith("[S1].")
+    assert result.abstained is False
+
+
+def test_pipeline_rejects_empty_rag_question(tmp_path):
+    pipeline = make_pipeline(tmp_path)
+
+    with pytest.raises(ValueError, match="[Qq]uestion"):
+        pipeline.answer("   ")
+
+
+def test_pipeline_uses_injected_rag_generator(tmp_path):
+    pipeline = make_pipeline(tmp_path)
+    fake_generator = FakeRAGGenerator()
+    pipeline.rag_generator = fake_generator
+
+    pipeline.ingest_pdf("plant_research.pdf")
+    pipeline.answer("Explain the proposed model.")
+
+    assert fake_generator.called is True

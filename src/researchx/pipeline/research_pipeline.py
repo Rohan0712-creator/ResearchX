@@ -6,6 +6,9 @@ from researchx.chunking.chunker import SemanticChunker
 from researchx.embeddings.embedding_service import EmbeddingService
 from researchx.ingestion.document import ResearchDocument
 from researchx.ingestion.pdf_loader import PDFLoader
+from researchx.llm.config import LLMConfig
+from researchx.llm.rag_generator import RAGAnswer, RAGGenerator
+from researchx.llm.service import LLMService
 from researchx.retrieval.hybrid_retriever import HybridRetriever
 from researchx.vector_store.store import SearchResult, VectorStore
 
@@ -20,7 +23,7 @@ class IngestionResult:
 
 
 class ResearchPipeline:
-    """Orchestrate document ingestion and hybrid retrieval."""
+    """Orchestrate ingestion, retrieval, and evidence-grounded RAG."""
 
     def __init__(
         self,
@@ -29,6 +32,7 @@ class ResearchPipeline:
         embedding_service: EmbeddingService | None = None,
         vector_store: VectorStore | None = None,
         hybrid_retriever: HybridRetriever | None = None,
+        rag_generator: RAGGenerator | None = None,
     ):
         self.pdf_loader = pdf_loader or PDFLoader()
         self.chunker = chunker or SemanticChunker()
@@ -40,6 +44,7 @@ class ResearchPipeline:
             hybrid_retriever
             or HybridRetriever(self.vector_store)
         )
+        self.rag_generator = rag_generator
 
     def ingest_pdf(
         self,
@@ -94,4 +99,26 @@ class ResearchPipeline:
             query=query.strip(),
             query_embedding=query_vectors[0],
             top_k=top_k,
+        )
+
+    def answer(
+        self,
+        question: str,
+        top_k: int = 5,
+    ) -> RAGAnswer:
+        """Generate an answer grounded in retrieved research evidence."""
+
+        if not question or not question.strip():
+            raise ValueError("Question cannot be empty.")
+
+        results = self.search(question, top_k=top_k)
+
+        if self.rag_generator is None:
+            config = LLMConfig.from_environment()
+            llm_service = LLMService(config)
+            self.rag_generator = RAGGenerator(llm_service)
+
+        return self.rag_generator.generate(
+            question=question,
+            results=results,
         )
