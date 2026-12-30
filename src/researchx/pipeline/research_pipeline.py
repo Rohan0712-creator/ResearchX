@@ -6,6 +6,7 @@ from researchx.chunking.chunker import SemanticChunker
 from researchx.embeddings.embedding_service import EmbeddingService
 from researchx.ingestion.document import ResearchDocument
 from researchx.ingestion.pdf_loader import PDFLoader
+from researchx.retrieval.hybrid_retriever import HybridRetriever
 from researchx.vector_store.store import SearchResult, VectorStore
 
 
@@ -17,8 +18,9 @@ class IngestionResult:
     chunk_count: int
     embedding_count: int
 
+
 class ResearchPipeline:
-    """Orchestrate document ingestion and semantic retrieval."""
+    """Orchestrate document ingestion and hybrid retrieval."""
 
     def __init__(
         self,
@@ -26,6 +28,7 @@ class ResearchPipeline:
         chunker: SemanticChunker | None = None,
         embedding_service: EmbeddingService | None = None,
         vector_store: VectorStore | None = None,
+        hybrid_retriever: HybridRetriever | None = None,
     ):
         self.pdf_loader = pdf_loader or PDFLoader()
         self.chunker = chunker or SemanticChunker()
@@ -33,6 +36,10 @@ class ResearchPipeline:
             embedding_service or EmbeddingService()
         )
         self.vector_store = vector_store or VectorStore()
+        self.hybrid_retriever = (
+            hybrid_retriever
+            or HybridRetriever(self.vector_store)
+        )
 
     def ingest_pdf(
         self,
@@ -71,7 +78,7 @@ class ResearchPipeline:
         query: str,
         top_k: int = 5,
     ) -> list[SearchResult]:
-        """Find research passages relevant to a natural-language query."""
+        """Retrieve and rerank relevant research passages."""
 
         if not query or not query.strip():
             raise ValueError("Search query cannot be empty.")
@@ -83,7 +90,8 @@ class ResearchPipeline:
             [query.strip()]
         )
 
-        return self.vector_store.search(
+        return self.hybrid_retriever.retrieve(
+            query=query.strip(),
             query_embedding=query_vectors[0],
             top_k=top_k,
         )
