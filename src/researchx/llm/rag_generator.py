@@ -1,6 +1,10 @@
 
 from dataclasses import dataclass
 
+from researchx.llm.citation_validator import (
+    CitationValidation,
+    CitationValidator,
+)
 from researchx.llm.context_builder import (
     EvidenceContextBuilder,
     EvidenceSource,
@@ -32,10 +36,11 @@ class RAGAnswer:
     provider: str | None
     model: str | None
     abstained: bool
+    citation_validation: CitationValidation
 
 
 class RAGGenerator:
-    """Generate evidence-grounded answers from retrieved passages."""
+    """Generate evidence-grounded answers with citation validation."""
 
     def __init__(
         self,
@@ -46,6 +51,7 @@ class RAGGenerator:
         self.context_builder = (
             context_builder or EvidenceContextBuilder()
         )
+        self.citation_validator = CitationValidator()
 
     def generate(
         self,
@@ -58,16 +64,21 @@ class RAGGenerator:
         evidence = self.context_builder.build(results)
 
         if not evidence.sources:
+            answer = (
+                "Insufficient research evidence was retrieved "
+                "to answer this question."
+            )
+
             return RAGAnswer(
                 question=question,
-                answer=(
-                    "Insufficient research evidence was retrieved "
-                    "to answer this question."
-                ),
+                answer=answer,
                 sources=(),
                 provider=None,
                 model=None,
                 abstained=True,
+                citation_validation=self.citation_validator.validate(
+                    answer, ()
+                ),
             )
 
         prompt = (
@@ -83,6 +94,25 @@ class RAGGenerator:
             system_instruction=SYSTEM_INSTRUCTION,
         )
 
+        citation_validation = self.citation_validator.validate(
+            response.content,
+            evidence.sources,
+        )
+
+        if not citation_validation.is_valid:
+            return RAGAnswer(
+                question=question,
+                answer=(
+                    "Unable to provide a reliable answer because "
+                    "invalid citations were detected."
+                ),
+                sources=evidence.sources,
+                provider=response.provider,
+                model=response.model,
+                abstained=True,
+                citation_validation=citation_validation,
+            )
+
         return RAGAnswer(
             question=question,
             answer=response.content,
@@ -90,4 +120,5 @@ class RAGGenerator:
             provider=response.provider,
             model=response.model,
             abstained=False,
+            citation_validation=citation_validation,
         )

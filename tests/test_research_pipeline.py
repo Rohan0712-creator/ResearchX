@@ -9,6 +9,8 @@ from researchx.ingestion.document import (
     DocumentSection,
     ResearchDocument,
 )
+from researchx.llm.citation_validator import CitationValidator
+from researchx.llm.context_builder import EvidenceSource
 from researchx.llm.rag_generator import RAGAnswer
 from researchx.pipeline.research_pipeline import ResearchPipeline
 from researchx.vector_store.config import VectorStoreConfig
@@ -74,16 +76,33 @@ class FakeRAGGenerator:
         self.called = True
         self.received_results = results
 
+        answer = (
+            "The researchers used convolutional "
+            "neural networks [S1]."
+        )
+
+        sources = (
+            EvidenceSource(
+                source_id="S1",
+                document_name=results[0].document_name,
+                section_name=results[0].section_name,
+                start_page=results[0].start_page,
+                end_page=results[0].end_page,
+                similarity=results[0].similarity,
+            ),
+        )
+
         return RAGAnswer(
             question=question,
-            answer=(
-                "The researchers used convolutional "
-                "neural networks [S1]."
-            ),
-            sources=(),
+            answer=answer,
+            sources=sources,
             provider="gemini",
             model="test-model",
             abstained=False,
+            citation_validation=CitationValidator().validate(
+                answer,
+                sources,
+            ),
         )
 
 
@@ -160,6 +179,7 @@ def test_pipeline_generates_rag_answer(tmp_path):
     assert result.provider == "gemini"
     assert result.answer.endswith("[S1].")
     assert result.abstained is False
+    assert result.citation_validation.is_valid
 
 
 def test_pipeline_rejects_empty_rag_question(tmp_path):

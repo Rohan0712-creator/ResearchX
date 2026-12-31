@@ -75,3 +75,23 @@ def test_reject_empty_question():
     with pytest.raises(ValueError, match="Question cannot be empty"):
         generator.generate("   ", [make_result()])
 
+def test_abstain_when_invalid_citation_is_generated():
+    class InvalidCitationLLM:
+        def generate(self, prompt, system_instruction=None):
+            return LLMResponse(
+                content="The authors propose a Transformer [S99].",
+                provider="gemini",
+                model="test-model",
+            )
+
+    generator = RAGGenerator(InvalidCitationLLM())
+
+    result = generator.generate(
+        "What architecture do the authors propose?",
+        [make_result()],
+    )
+
+    assert result.abstained is True
+    assert "invalid citations" in result.answer
+    assert result.citation_validation.is_valid is False
+    assert result.citation_validation.invalid_source_ids == ("S99",)
